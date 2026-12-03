@@ -6,7 +6,7 @@ Gwyneth S. Manalo — INF 246
 | Folder | Description |
 |---|---|
 | `manalo_mobprog/` | Flutter application. Lab 1A code is on the `lab_act1` branch; Lab 2A (Gwenzone) is on the `lab_act2` branch. |
-| `Manalo_LabAct2A.docx` | Lab 2A submission form |
+| `Manalo_LabAct2A.pdf` / `.docx` | Lab 2A submission form (PDF to submit, Word version to edit) |
 
 ## Lab Activity 0A: Flutter Installation and Project Setup
 
@@ -92,7 +92,7 @@ I used the `provider` package (listed in the materials) for read/unread state. `
 
 **Enhancement 2: dynamic AppBar title.** The four tabs are a list of `_Tab` objects in `home_screen.dart`, each with its title, icons and screen. The AppBar shows `_tabs[_selectedIndex].title`, so it changes when you tap a tab or swipe between pages. The Home tab shows the app name as a green logo with search and chat icons. The other tabs show the page name ("Friends", "Notifications", "Profile").
 
-**Enhancement 3: more BottomNavigationBarItems.** The bar now has Home, Friends, Notifications and Profile. The items are built from the same `_tabs` list, so the icons, titles and pages can't get out of order. The bell has a `Badge` with the unread count. Friends lists the users with their mutual friends. Profile shows my profile photo and reuses `NewsFeedCard` to show only my own 5 posts, filtered from the same `samplePosts` list. Because `currentUser` has an `avatarPath`, my photo also appears next to every "Write a comment..." box without changing the card code.
+**Enhancement 3: more BottomNavigationBarItems.** The bar now has Home, Friends, Notifications and Profile. The items are built from the same `_tabs` list, so the icons, titles and pages can't get out of order. The bell has a `Badge` with the unread count. Friends lists the users with their mutual friends. Profile shows my gamer avatar (an original gamepad drawing, not a photo of a person) and reuses `NewsFeedCard` to show only my own 5 posts, filtered from the same `samplePosts` list. Because `currentUser` has an `avatarPath`, my avatar also appears next to every "Write a comment..." box without changing the card code.
 
 **Enhancement 4: app name.** The app is now **Gwenzone**. The name is a constant in `constants.dart` (`APP_NAME`, `APP_TITLE`), used for the AppBar logo and the `MaterialApp` title. I also changed the name in `web/index.html` and `web/manifest.json` (the browser tab), the Android label and the iOS display name, so the installed app shows Gwenzone too.
 

@@ -10,7 +10,7 @@ class AppUser {
 
 const AppUser currentUser = AppUser(
   name: 'Gwyneth Manalo',
-  avatarPath: 'assets/images/avatar_gwyneth.jpg',
+  avatarPath: 'assets/images/avatar_gwyneth.png',
 );
 
 const AppUser andrea = AppUser(
