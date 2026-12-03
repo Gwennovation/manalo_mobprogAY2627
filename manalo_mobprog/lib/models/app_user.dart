@@ -8,7 +8,10 @@ class AppUser {
   final int mutualFriends;
 }
 
-const AppUser currentUser = AppUser(name: 'Gwyneth Manalo');
+const AppUser currentUser = AppUser(
+  name: 'Gwyneth Manalo',
+  avatarPath: 'assets/images/avatar_gwyneth.jpg',
+);
 
 const AppUser andrea = AppUser(
   name: 'Andrea Santos',

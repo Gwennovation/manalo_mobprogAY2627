@@ -143,7 +143,11 @@ class NewsFeedCard extends StatelessWidget {
             // Write a comment
             Row(
               children: [
-                UserAvatar(userName: currentUser.name, radius: 15),
+                UserAvatar(
+                  userName: currentUser.name,
+                  imagePath: currentUser.avatarPath,
+                  radius: 15,
+                ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(

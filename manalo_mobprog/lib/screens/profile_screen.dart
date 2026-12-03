@@ -27,7 +27,11 @@ class ProfileScreen extends StatelessWidget {
               CircleAvatar(
                 radius: ScreenUtil().setSp(44),
                 backgroundColor: Colors.white,
-                child: UserAvatar(userName: currentUser.name, radius: 40),
+                child: UserAvatar(
+                  userName: currentUser.name,
+                  imagePath: currentUser.avatarPath,
+                  radius: 40,
+                ),
               ),
               SizedBox(height: ScreenUtil().setHeight(8)),
               CustomText(

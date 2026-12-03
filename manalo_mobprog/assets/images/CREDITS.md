@@ -9,3 +9,6 @@ Stock photos from Unsplash (via picsum.photos), free to use under the Unsplash L
 | `avatar_paolo.jpg` | Matthew Wiebe | https://unsplash.com/photos/tBtuxtLvAZs |
 | `post_fjord.jpg` | Alexey Topolyanskiy | https://unsplash.com/photos/-oWyJoSqBRM |
 | `post_coffee.jpg` | Karl Fredrickson | https://unsplash.com/photos/TYIzeCiZ_60 |
+| `avatar_gwyneth.jpg` | Roberto Nickson | https://unsplash.com/photos/7BjmDICVloE |
+| `post_waterfall.jpg` | Andrew Coelho | https://unsplash.com/photos/VB-w_3dnyvI |
+| `post_valley.jpg` | Christian Joudrey | https://unsplash.com/photos/mWRR1xj95hg |

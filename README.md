@@ -69,7 +69,7 @@ flutter run -d chrome
 | `lib/widgets/notification.dart` | New. `NotificationTile`: one notification row (avatar with a type badge, message, post, comment text, time) |
 | `lib/screens/notification_screen.dart` | New. The 20 notifications in a `ListView.separated`, with "Mark all as read" |
 | `lib/screens/friends_screen.dart`, `profile_screen.dart` | New. Screens for the two extra bottom-bar tabs |
-| `lib/models/` | New. `Post`, `AppNotification` (+ `NotificationType`) and `AppUser` data classes, with the 10 sample posts |
+| `lib/models/` | New. `Post`, `AppNotification` (+ `NotificationType`) and `AppUser` data classes, with the 13 sample posts |
 | `lib/providers/notification_provider.dart` | New. Read/unread state for notifications, using the `provider` package |
 | `lib/utils/date_format.dart` | New. Post dates ("December 2") and notification times ("5m", "3h") |
 | `lib/screens/home_screen.dart` | Four tabs, a title that follows the tab, an unread badge on the bell |
@@ -79,7 +79,7 @@ flutter run -d chrome
 
 ### Discussion
 
-**Doing the posts efficiently.** In Lab 1A every post was a `NewsFeedCard` written out by hand in `newsfeed_screen.dart`. Writing 10 that way would mean a long, repetitive file. Instead I made a `Post` class (`models/post.dart`) that holds one post's data: author, text, date, likes, comments, shares, and whether it has an image. The 10 posts live in one list, `samplePosts`. The newsfeed is now a `ListView.builder` that turns each `Post` into a card with `NewsFeedCard.fromPost(post)`. Adding an 11th post is one more entry in the list, and the screen code doesn't change. `ListView.builder` also only builds the cards that are on screen, so a long feed stays fast. Authors are `AppUser` objects (`models/app_user.dart`), so a name and photo are written once and reused by posts, notifications and the friends list.
+**Doing the posts efficiently.** In Lab 1A every post was a `NewsFeedCard` written out by hand in `newsfeed_screen.dart`. Writing 10 or more that way would mean a long, repetitive file. Instead I made a `Post` class (`models/post.dart`) that holds one post's data: author, text, date, likes, comments, shares, and whether it has an image. All 13 posts (the lab asks for at least 10) live in one list, `samplePosts`. The newsfeed is now a `ListView.builder` that turns each `Post` into a card with `NewsFeedCard.fromPost(post)`. Adding a 14th post is one more entry in the list, and the screen code doesn't change. `ListView.builder` also only builds the cards that are on screen, so a long feed stays fast. Authors are `AppUser` objects (`models/app_user.dart`), so a name and photo are written once and reused by posts, notifications and the friends list.
 
 **Doing the notifications efficiently.** The 20 notifications use the same idea. Each one is an `AppNotification` with who it's from, a type, a time, and an optional post and comment. The type is an enum, `NotificationType` (like, comment, share, friend request, mention), and each value stores its own icon, color and message. So `NotificationTile` just reads `type.icon` and `type.message` instead of using an if/else for each kind. The screen shows them with `ListView.separated`, which draws a `Divider` between rows. Optional lines like "Posted: ..." and the comment text use a collection-if, so a friend request has no empty lines.
 
@@ -92,7 +92,7 @@ I used the `provider` package (listed in the materials) for read/unread state. `
 
 **Enhancement 2: dynamic AppBar title.** The four tabs are a list of `_Tab` objects in `home_screen.dart`, each with its title, icons and screen. The AppBar shows `_tabs[_selectedIndex].title`, so it changes when you tap a tab or swipe between pages. The Home tab shows the app name as a green logo with search and chat icons. The other tabs show the page name ("Friends", "Notifications", "Profile").
 
-**Enhancement 3: more BottomNavigationBarItems.** The bar now has Home, Friends, Notifications and Profile. The items are built from the same `_tabs` list, so the icons, titles and pages can't get out of order. The bell has a `Badge` with the unread count. Friends lists the users with their mutual friends. Profile reuses `NewsFeedCard` to show only my own posts, filtered from the same `samplePosts` list.
+**Enhancement 3: more BottomNavigationBarItems.** The bar now has Home, Friends, Notifications and Profile. The items are built from the same `_tabs` list, so the icons, titles and pages can't get out of order. The bell has a `Badge` with the unread count. Friends lists the users with their mutual friends. Profile shows my profile photo and reuses `NewsFeedCard` to show only my own 5 posts, filtered from the same `samplePosts` list. Because `currentUser` has an `avatarPath`, my photo also appears next to every "Write a comment..." box without changing the card code.
 
 **Enhancement 4: app name.** The app is now **Gwenzone**. The name is a constant in `constants.dart` (`APP_NAME`, `APP_TITLE`), used for the AppBar logo and the `MaterialApp` title. I also changed the name in `web/index.html` and `web/manifest.json` (the browser tab), the Android label and the iOS display name, so the installed app shows Gwenzone too.
 
@@ -106,5 +106,5 @@ I used the `provider` package (listed in the materials) for read/unread state. `
 - *Snippet fixes from Lab 1A.* As before, the snippet imports `custom_font.dart` and uses `CustomFont`, so I used my `CustomText` widget.
 - *Times that make sense.* Fixed notification times would read as "3w ago" a few weeks after the lab. The sample times are set relative to when the app starts, so they always read as "2m", "3h", "2d" and so on.
 
-**What I learned.** Separating the *data* (models and lists) from the *widgets* that display it is what made 10 posts and 20 notifications easy: the widgets are written once and the lists can grow. `ListView.builder` and `ListView.separated` are the right tools for long, scrollable lists. Provider is a simple way to share state, like unread notifications, between parts of the app that are far apart in the widget tree.
+**What I learned.** Separating the *data* (models and lists) from the *widgets* that display it is what made 13 posts and 20 notifications easy: the widgets are written once and the lists can grow. `ListView.builder` and `ListView.separated` are the right tools for long, scrollable lists. Provider is a simple way to share state, like unread notifications, between parts of the app that are far apart in the widget tree.
 

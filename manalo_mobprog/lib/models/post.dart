@@ -24,7 +24,7 @@ class Post {
   final String? imagePath;
 }
 
-// General enhancement: 10 posts, newest first.
+// General enhancement: at least 10 posts (13 here), newest first.
 final List<Post> samplePosts = [
   Post(
     author: andrea,
@@ -53,6 +53,18 @@ final List<Post> samplePosts = [
     likes: 42,
     comments: 6,
     hasImage: true, // no imagePath on purpose -> shows the Placeholder
+  ),
+  Post(
+    author: currentUser,
+    content:
+        'Chasing waterfalls before finals week hits. 10/10 would hike '
+        'again.',
+    date: DateTime(2026, 12, 1),
+    likes: 173,
+    comments: 21,
+    shares: 5,
+    hasImage: true,
+    imagePath: 'assets/images/post_waterfall.jpg',
   ),
   Post(
     author: paolo,
@@ -92,6 +104,16 @@ final List<Post> samplePosts = [
     comments: 12,
   ),
   Post(
+    author: currentUser,
+    content:
+        'Tip for anyone starting Flutter: split your app into screens/, '
+        'widgets/ and models/ early. Future you will thank you.',
+    date: DateTime(2026, 11, 24),
+    likes: 38,
+    comments: 11,
+    shares: 6,
+  ),
+  Post(
     author: rafael,
     content: 'Basketball at the covered court, 5 PM. Need two more players.',
     date: DateTime(2026, 11, 22),
@@ -105,6 +127,16 @@ final List<Post> samplePosts = [
     likes: 56,
     comments: 8,
     shares: 1,
+  ),
+  Post(
+    author: currentUser,
+    content: 'Weekend reset: tall trees, cold river, no Wi-Fi.',
+    date: DateTime(2026, 11, 15),
+    likes: 120,
+    comments: 14,
+    shares: 3,
+    hasImage: true,
+    imagePath: 'assets/images/post_valley.jpg',
   ),
   Post(
     author: lia,
