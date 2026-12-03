@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import 'custom_text.dart';
 
@@ -21,7 +22,7 @@ class PostActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isActive ? FB_PRIMARY : Colors.grey.shade700;
+    final color = isActive ? GZ_PRIMARY : Colors.grey.shade700;
     return Expanded(
       child: TextButton.icon(
         onPressed: onPressed,

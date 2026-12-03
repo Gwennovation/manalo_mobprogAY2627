@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
+import '../models/app_user.dart';
+import '../models/post.dart';
+import '../utils/date_format.dart';
 import 'custom_text.dart';
 import 'post_action_button.dart';
 import 'user_avatar.dart';
@@ -10,6 +14,8 @@ class NewsFeedCard extends StatelessWidget {
   final String postContent;
   final String date;
   final int numOfLikes;
+  final int numOfComments;
+  final int numOfShares;
   final bool hasImage;
   final String? imagePath; // Enhancement 1: the post's image (optional)
   final String? avatarPath; // Enhancement 2: the user's photo (optional)
@@ -19,11 +25,26 @@ class NewsFeedCard extends StatelessWidget {
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
+    this.numOfComments = 0,
+    this.numOfShares = 0,
     this.hasImage = false,
     this.imagePath,
     this.avatarPath,
     required this.date,
   });
+
+  /// Lab 2A, Enhancement 1: build a card straight from a Post, so the list
+  /// screens don't repeat the field-by-field mapping.
+  NewsFeedCard.fromPost(Post post, {super.key})
+    : userName = post.author.name,
+      avatarPath = post.author.avatarPath,
+      postContent = post.content,
+      date = formatPostDate(post.date),
+      numOfLikes = post.likes,
+      numOfComments = post.comments,
+      numOfShares = post.shares,
+      hasImage = post.hasImage,
+      imagePath = post.imagePath;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +105,22 @@ class NewsFeedCard extends StatelessWidget {
             // Enhancement 1: only build the image area when the post has one
             if (hasImage) _PostImage(imagePath: imagePath),
 
+            // Comment / share counts, only shown when there are any
+            if (numOfComments > 0 || numOfShares > 0)
+              Align(
+                alignment: Alignment.centerRight,
+                child: CustomText(
+                  text: [
+                    if (numOfComments > 0)
+                      '$numOfComments comment${numOfComments == 1 ? '' : 's'}',
+                    if (numOfShares > 0)
+                      '$numOfShares share${numOfShares == 1 ? '' : 's'}',
+                  ].join(' · '),
+                  fontSize: ScreenUtil().setSp(11),
+                  color: Colors.grey,
+                ),
+              ),
+
             // Enhancement 3: widget-based action buttons
             Row(
               children: [
@@ -106,7 +143,7 @@ class NewsFeedCard extends StatelessWidget {
             // Write a comment
             Row(
               children: [
-                const UserAvatar(userName: 'Gwyneth Manalo', radius: 15),
+                UserAvatar(userName: currentUser.name, radius: 15),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
@@ -135,7 +172,7 @@ class NewsFeedCard extends StatelessWidget {
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: FB_DARK_PRIMARY,
+              color: GZ_DARK_PRIMARY,
             ),
           ],
         ),

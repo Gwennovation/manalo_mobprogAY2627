@@ -2,8 +2,13 @@
 
 import 'package:flutter/material.dart';
 
-const Color FB_PRIMARY = Color(0xFF0167f8);
-const Color FB_SECONDARY = Color(0xFF003bb3);
-const Color FB_DARK_PRIMARY = Color(0xFF021452);
-const Color FB_LIGHT_PRIMARY = Color(0xFF74b7fb);
-const Color FB_TEXT_COLOR_WHITE = Color(0xFFe0f0fd);
+// Enhancement 4: the app's own name
+const String APP_NAME = 'gwenzone';
+const String APP_TITLE = 'Gwenzone';
+
+// Enhancement 5: forest green & mint palette
+const Color GZ_PRIMARY = Color(0xFF2D6A4F); // forest green
+const Color GZ_SECONDARY = Color(0xFF40916C); // leaf green
+const Color GZ_DARK_PRIMARY = Color(0xFF1B4332); // deep pine
+const Color GZ_LIGHT_PRIMARY = Color(0xFF95D5B2); // mint
+const Color GZ_TEXT_COLOR_WHITE = Color(0xFFD8F3DC); // mint cream

@@ -5,7 +5,8 @@ Gwyneth S. Manalo — INF 246
 
 | Folder | Description |
 |---|---|
-| `manalo_mobprog/` | Flutter application (Empty Application template). Lab 1A code is on the `lab_act1` branch. |
+| `manalo_mobprog/` | Flutter application. Lab 1A code is on the `lab_act1` branch; Lab 2A (Gwenzone) is on the `lab_act2` branch. |
+| `Manalo_LabAct2A.docx` | Lab 2A submission form |
 
 ## Lab Activity 0A: Flutter Installation and Project Setup
 
@@ -50,3 +51,60 @@ The images live in `assets/images/`, and that folder is listed under `flutter: a
 **Fixes to the given snippet.** The imports in `main.dart` started with `/` (`'/screens/home_screen.dart'`), which doesn't resolve, so I changed them to relative paths. The screens imported `custom_font.dart` and used `CustomFont`, but the file in the folder structure is `custom_text.dart` with class `CustomText`, so I used `CustomText` everywhere. I skipped the Klavika and Frutiger font files because they are optional and licensed, so Flutter falls back to its default font.
 
 **What I learned.** Splitting the app into `screens/`, `widgets/`, and `constants.dart` makes each file small and easy to find. A change to the card only touches `newsfeed_card.dart`. Making fields nullable (`String?`) and checking them in `build()` lets one widget handle posts with or without an image or photo, instead of needing separate widgets.
+
+## Lab Activity 2: List Widgets
+
+### Running the app
+
+```
+cd manalo_mobprog
+flutter pub get
+flutter run -d chrome
+```
+
+### What changed
+
+| File | Change |
+|---|---|
+| `lib/widgets/notification.dart` | New. `NotificationTile`: one notification row (avatar with a type badge, message, post, comment text, time) |
+| `lib/screens/notification_screen.dart` | New. The 20 notifications in a `ListView.separated`, with "Mark all as read" |
+| `lib/screens/friends_screen.dart`, `profile_screen.dart` | New. Screens for the two extra bottom-bar tabs |
+| `lib/models/` | New. `Post`, `AppNotification` (+ `NotificationType`) and `AppUser` data classes, with the 10 sample posts |
+| `lib/providers/notification_provider.dart` | New. Read/unread state for notifications, using the `provider` package |
+| `lib/utils/date_format.dart` | New. Post dates ("December 2") and notification times ("5m", "3h") |
+| `lib/screens/home_screen.dart` | Four tabs, a title that follows the tab, an unread badge on the bell |
+| `lib/screens/newsfeed_screen.dart` | Posts built with `ListView.builder` from the post list |
+| `lib/widgets/newsfeed_card.dart` | `NewsFeedCard.fromPost()`, comment and share counts |
+| `lib/constants.dart`, `main.dart`, `web/`, `android/`, `ios/` | New app name (Gwenzone) and forest green & mint palette |
+
+### Discussion
+
+**Doing the posts efficiently.** In Lab 1A every post was a `NewsFeedCard` written out by hand in `newsfeed_screen.dart`. Writing 10 that way would mean a long, repetitive file. Instead I made a `Post` class (`models/post.dart`) that holds one post's data: author, text, date, likes, comments, shares, and whether it has an image. The 10 posts live in one list, `samplePosts`. The newsfeed is now a `ListView.builder` that turns each `Post` into a card with `NewsFeedCard.fromPost(post)`. Adding an 11th post is one more entry in the list, and the screen code doesn't change. `ListView.builder` also only builds the cards that are on screen, so a long feed stays fast. Authors are `AppUser` objects (`models/app_user.dart`), so a name and photo are written once and reused by posts, notifications and the friends list.
+
+**Doing the notifications efficiently.** The 20 notifications use the same idea. Each one is an `AppNotification` with who it's from, a type, a time, and an optional post and comment. The type is an enum, `NotificationType` (like, comment, share, friend request, mention), and each value stores its own icon, color and message. So `NotificationTile` just reads `type.icon` and `type.message` instead of using an if/else for each kind. The screen shows them with `ListView.separated`, which draws a `Divider` between rows. Optional lines like "Posted: ..." and the comment text use a collection-if, so a friend request has no empty lines.
+
+I used the `provider` package (listed in the materials) for read/unread state. `NotificationProvider` holds the list and an `unreadCount`. Tapping a notification marks it as read, and `notifyListeners()` updates both the notification screen (the mint background goes away) and the red badge on the bell icon. Both widgets listen to the same provider, so I didn't have to pass callbacks between screens.
+
+**Enhancement 1: dynamic posts.**
+- *Number of values:* each `Post` has its own `likes`, `comments` and `shares`. The like count shows on the Like button, and the card shows "14 comments · 2 shares" only when there are any.
+- *Date in every post:* dates are stored as `DateTime`, not text. `formatPostDate()` turns them into "December 2", and adds the year for older posts ("December 14, 2025").
+- *Placeholder or none:* `hasImage` and `imagePath` cover three cases: no image (text only), an image file, and `hasImage: true` with no file, which shows Flutter's `Placeholder`. The feed has posts of all three kinds.
+
+**Enhancement 2: dynamic AppBar title.** The four tabs are a list of `_Tab` objects in `home_screen.dart`, each with its title, icons and screen. The AppBar shows `_tabs[_selectedIndex].title`, so it changes when you tap a tab or swipe between pages. The Home tab shows the app name as a green logo with search and chat icons. The other tabs show the page name ("Friends", "Notifications", "Profile").
+
+**Enhancement 3: more BottomNavigationBarItems.** The bar now has Home, Friends, Notifications and Profile. The items are built from the same `_tabs` list, so the icons, titles and pages can't get out of order. The bell has a `Badge` with the unread count. Friends lists the users with their mutual friends. Profile reuses `NewsFeedCard` to show only my own posts, filtered from the same `samplePosts` list.
+
+**Enhancement 4: app name.** The app is now **Gwenzone**. The name is a constant in `constants.dart` (`APP_NAME`, `APP_TITLE`), used for the AppBar logo and the `MaterialApp` title. I also changed the name in `web/index.html` and `web/manifest.json` (the browser tab), the Android label and the iOS display name, so the installed app shows Gwenzone too.
+
+**Enhancement 5: color palette.** I picked a forest green & mint palette and replaced the `FB_` colors in `constants.dart` with `GZ_` ones: `GZ_PRIMARY` forest green `#2D6A4F`, `GZ_SECONDARY` leaf green `#40916C`, `GZ_DARK_PRIMARY` deep pine `#1B4332`, `GZ_LIGHT_PRIMARY` mint `#95D5B2` and `GZ_TEXT_COLOR_WHITE` mint cream `#D8F3DC`. I also set `ColorScheme.fromSeed(seedColor: GZ_PRIMARY)` in the theme, so Flutter's own widgets (buttons, ripples, the selected tab) use the green too.
+
+**Challenges and how I solved them.**
+- *Class name clash.* The snippet names the widget `Notification`, but Flutter's `material.dart` already has a `Notification` class. That's why the snippet needs `import ... as notif`. I named mine `NotificationTile` instead, so it can be imported normally.
+- *Overflow with 20 notifications.* The snippet puts the notifications in a `Column`. A `Column` doesn't scroll, so 20 rows would run off the screen and show the yellow-and-black overflow stripes. Using `ListView.separated` makes the list scroll.
+- *Bottom bar with four items.* With more than three items, `BottomNavigationBar` switches to the "shifting" style by default, where the unselected icons become white and seem to disappear on a white bar. Setting `type: BottomNavigationBarType.fixed` keeps all four icons visible.
+- *Long text in a row.* The snippet uses a `Spacer` between the text and the `...` icon. With a long message ("Carlo Mendoza mentioned you in a comment") the text has no width limit and can overflow. Wrapping the text column in `Expanded` instead gives it the remaining width, so long messages wrap to the next line.
+- *Snippet fixes from Lab 1A.* As before, the snippet imports `custom_font.dart` and uses `CustomFont`, so I used my `CustomText` widget.
+- *Times that make sense.* Fixed notification times would read as "3w ago" a few weeks after the lab. The sample times are set relative to when the app starts, so they always read as "2m", "3h", "2d" and so on.
+
+**What I learned.** Separating the *data* (models and lists) from the *widgets* that display it is what made 10 posts and 20 notifications easy: the widgets are written once and the lists can grow. `ListView.builder` and `ListView.separated` are the right tools for long, scrollable lists. Provider is a simple way to share state, like unread notifications, between parts of the app that are far apart in the widget tree.
+

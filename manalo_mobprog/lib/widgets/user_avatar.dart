@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 
 /// Enhancement 2: profile picture widget.
@@ -27,12 +28,12 @@ class UserAvatar extends StatelessWidget {
     final r = ScreenUtil().setSp(radius);
     return CircleAvatar(
       radius: r,
-      backgroundColor: FB_LIGHT_PRIMARY,
+      backgroundColor: GZ_LIGHT_PRIMARY,
       foregroundImage: imagePath != null ? AssetImage(imagePath!) : null,
       child: Text(
         _initials,
         style: TextStyle(
-          color: FB_DARK_PRIMARY,
+          color: GZ_DARK_PRIMARY,
           fontWeight: FontWeight.bold,
           fontSize: r * 0.8,
         ),
