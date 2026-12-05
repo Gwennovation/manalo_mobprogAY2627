@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../constants.dart';
+import '../models/app_user.dart';
 import '../providers/notification_provider.dart';
 import '../widgets/custom_text.dart';
 import 'friends_screen.dart';
@@ -21,7 +22,7 @@ class _Tab {
   final Widget screen;
 }
 
-const List<_Tab> _tabs = [
+final List<_Tab> _tabs = [
   _Tab(APP_NAME, Icons.home_outlined, Icons.home, NewsFeedScreen()),
   _Tab('Friends', Icons.people_outline, Icons.people, FriendsScreen()),
   _Tab(
@@ -30,7 +31,8 @@ const List<_Tab> _tabs = [
     Icons.notifications,
     NotificationScreen(),
   ),
-  _Tab('Profile', Icons.person_outline, Icons.person, ProfileScreen()),
+  // Lab 3A, Enhancement 1: the Profile tab's AppBar shows my name.
+  _Tab(currentUser.name, Icons.person_outline, Icons.person, ProfileScreen()),
 ];
 
 class HomeScreen extends StatefulWidget {
@@ -62,8 +64,8 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: GZ_TEXT_COLOR_WHITE,
         elevation: 2,
         centerTitle: false,
-        // Enhancement 2: the title follows the selected tab. Home shows the
-        // app name as a logo; the other tabs show the page name.
+        // Lab 2A: the title follows the selected tab. Home shows the app
+        // name as a logo; the other tabs show the page name.
         title: CustomText(
           text: _tabs[_selectedIndex].title,
           fontSize: ScreenUtil().setSp(isHome ? 25 : 22),
@@ -91,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
       ),
-      // Enhancement 3: four items. With more than three, Flutter switches
+      // Lab 2A: four items. With more than three, Flutter switches
       // to the "shifting" style, so the type is set to fixed.
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,

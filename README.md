@@ -5,8 +5,9 @@ Gwyneth S. Manalo — INF 246
 
 | Folder | Description |
 |---|---|
-| `manalo_mobprog/` | Flutter application. Lab 1A code is on the `lab_act1` branch; Lab 2A (Gwenzone) is on the `lab_act2` branch. |
+| `manalo_mobprog/` | Flutter application. Lab 1A code is on the `lab_act1` branch, Lab 2A (Gwenzone) is on `lab_act2`, and Lab 3A (profile screen) is on `lab_act3`. |
 | `Manalo_LabAct2A.pdf` / `.docx` | Lab 2A submission form (PDF to submit, Word version to edit) |
+| `Manalo_LabAct3A.pdf` / `.docx` | Lab 3A submission form |
 
 ## Lab Activity 0A: Flutter Installation and Project Setup
 
@@ -108,3 +109,34 @@ I used the `provider` package (listed in the materials) for read/unread state. `
 
 **What I learned.** Separating the *data* (models and lists) from the *widgets* that display it is what made 13 posts and 20 notifications easy: the widgets are written once and the lists can grow. `ListView.builder` and `ListView.separated` are the right tools for long, scrollable lists. Provider is a simple way to share state, like unread notifications, between parts of the app that are far apart in the widget tree.
 
+## Lab Activity 3: Layout Widgets
+
+### What changed
+
+| File | Change |
+|---|---|
+| `lib/screens/profile_screen.dart` | Rebuilt: cover photo, avatar, name, followers/following, Follow and Message buttons, and Posts / About / Photos tabs |
+| `lib/widgets/custom_button.dart` | New. One button widget for elevated, outlined and text buttons |
+| `lib/widgets/post_card.dart` | Renamed from `newsfeed_card.dart` (`NewsFeedCard` → `PostCard`). Images can be assets or network links |
+| `lib/widgets/custom_info.dart` | Renamed from `notification.dart` (`NotificationTile` → `CustomInformation`). Takes plain values, so it is used for notifications and the About tab |
+| `lib/widgets/app_image.dart` | New. Loads an asset or a network image, with a fallback when the value is empty or the picture fails to load |
+| `lib/widgets/user_avatar.dart`, `lib/models/` | Avatars can be network links; followers and following on `AppUser`; posts use `imageUrl` |
+| `lib/screens/home_screen.dart`, `notification_screen.dart`, `newsfeed_screen.dart` | Profile tab title shows my name; screens use the renamed widgets |
+
+### Discussion
+
+The main part of this lab was reusing the widgets I already had on a new screen. I renamed newsfeed_card.dart to post_card.dart (class PostCard) because the card is now used in two places, the newsfeed and the Posts tab of the profile. The Posts tab just takes my own posts from the samplePosts list and makes a PostCard for each one with PostCard.fromPost, the same way the newsfeed does, so I didn't have to write a new card for the wall posts. I also renamed notification.dart to custom_info.dart (class CustomInformation). Before, the widget needed an AppNotification, so it could only show notifications. I changed it to take simple values instead: a name, a message, a post, a description, a time, and an image or an icon. Now the notification screen turns each notification into those values, and the About tab gives it its own values like "Studies at" and "National University". The new CustomButton widget handles elevated, outlined and text buttons in one widget, and I used it for the Follow and Message buttons.
+
+For Enhancement 1, the AppBar on the Profile tab and the name on the profile both show my name. They come from currentUser, so the name is only written once. To handle both asset and network images, I made an AppImage widget in widgets/app_image.dart. If the value starts with http it uses Image.network, otherwise it uses Image.asset. If the value is empty or the picture can't load, it shows a fallback instead. For posts, no image means a text-only post, and an empty value shows a Placeholder. UserAvatar uses the same check and shows the person's initials as the fallback. To test it, the newsfeed has posts with network images, asset images and empty values, and the notifications have users with asset photos, network photos, an empty value, and a broken link.
+
+For Enhancement 2, I added followers and following to AppUser. I have 1284 followers and 312 following, and a small compactCount function shows 1284 as "1.3K". Tapping Follow changes the button to Following and adds one to the follower count.
+
+For Enhancement 3, the Posts tab reuses PostCard like I explained above, so my posts look the same as in the newsfeed.
+
+For Enhancement 4, the About tab has five CustomInformation rows: where I study (with the NU logo as an asset image), my section, video games, hiking (with a network image), and when I joined Gwenzone.
+
+For Enhancement 5, the Photos tab uses GridView.count with 3 columns and 9 photos. Some are assets and some are network images, and they all go through AppImage, so a photo that doesn't load shows a grey box with an icon.
+
+I ran into a few problems along the way. The snippet puts the TabBarView inside a SizedBox with a height of 2000, so the About tab had a big empty space under it and the posts could get cut off. I used a NestedScrollView instead, so the header scrolls away and each tab is only as long as its content. After that, the lists in the tabs didn't scroll together with the header in Chrome, so I had to set primary: true on the ListView and GridView. The snippet's GridView has primary: false, which breaks this. The snippet's CustomButton also changes its own fields inside build() and needs "ignore: must_be_immutable", so I made it a StatelessWidget with final fields. When I renamed the files, the imports in the newsfeed and notification screens broke, and flutter analyze helped me find all of them. I also couldn't use currentUser.name in my tabs list because it was const, so I changed it to final. Lastly, network images in a Flutter web app only load if the website allows it (CORS). picsum.photos and flutter.github.io both allow it, so the images show up in Chrome.
+
+What I learned is that a widget is easier to reuse if it takes simple values instead of a specific class like AppNotification. Renaming the widgets to more general names made sense once they were used in more than one screen. I also learned that NestedScrollView is better than a fixed height when a screen has a header and tabs.

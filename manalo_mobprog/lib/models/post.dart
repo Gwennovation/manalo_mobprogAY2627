@@ -10,8 +10,7 @@ class Post {
     this.likes = 0,
     this.comments = 0,
     this.shares = 0,
-    this.hasImage = false,
-    this.imagePath,
+    this.imageUrl,
   });
 
   final AppUser author;
@@ -20,12 +19,24 @@ class Post {
   final int likes;
   final int comments;
   final int shares;
-  final bool hasImage; // true + no imagePath -> Placeholder
-  final String? imagePath;
+  // Lab 3A, Enhancement 1: an asset path or a network link.
+  // null -> text-only post, '' or a broken link -> fallback (Placeholder)
+  final String? imageUrl;
 }
 
-// General enhancement: at least 10 posts (13 here), newest first.
+// Lab 2A: at least 10 posts (14 here), newest first.
 final List<Post> samplePosts = [
+  Post(
+    author: currentUser,
+    content:
+        'Lab 3A done: my profile now has Posts, About and Photos tabs. '
+        'This photo is loaded from the internet, not from assets.',
+    date: DateTime(2026, 12, 5),
+    likes: 67,
+    comments: 9,
+    shares: 2,
+    imageUrl: 'https://picsum.photos/id/0/600/400',
+  ),
   Post(
     author: andrea,
     content: 'Kamusta! Last week of classes before the break, let\'s go.',
@@ -41,8 +52,7 @@ final List<Post> samplePosts = [
     likes: 248,
     comments: 37,
     shares: 11,
-    hasImage: true,
-    imagePath: 'assets/images/post_fjord.jpg',
+    imageUrl: 'assets/images/post_fjord.jpg',
   ),
   Post(
     author: currentUser,
@@ -52,7 +62,7 @@ final List<Post> samplePosts = [
     date: DateTime(2026, 12, 2),
     likes: 42,
     comments: 6,
-    hasImage: true, // no imagePath on purpose -> shows the Placeholder
+    imageUrl: '', // empty on purpose -> shows the fallback
   ),
   Post(
     author: currentUser,
@@ -63,8 +73,7 @@ final List<Post> samplePosts = [
     likes: 173,
     comments: 21,
     shares: 5,
-    hasImage: true,
-    imagePath: 'assets/images/post_waterfall.jpg',
+    imageUrl: 'assets/images/post_waterfall.jpg',
   ),
   Post(
     author: paolo,
@@ -73,8 +82,7 @@ final List<Post> samplePosts = [
     likes: 85,
     comments: 9,
     shares: 1,
-    hasImage: true,
-    imagePath: 'assets/images/post_coffee.jpg',
+    imageUrl: 'assets/images/post_coffee.jpg',
   ),
   Post(
     author: bea,
@@ -87,12 +95,12 @@ final List<Post> samplePosts = [
   ),
   Post(
     author: carlo,
-    content: 'Kicking off the holiday season with the org Christmas party!',
+    content: 'Meet Bruno, the newest member of the family!',
     date: DateTime(2026, 11, 28),
     likes: 130,
     comments: 22,
     shares: 4,
-    hasImage: true,
+    imageUrl: 'https://picsum.photos/id/237/600/400',
   ),
   Post(
     author: jasmine,
@@ -135,8 +143,7 @@ final List<Post> samplePosts = [
     likes: 120,
     comments: 14,
     shares: 3,
-    hasImage: true,
-    imagePath: 'assets/images/post_valley.jpg',
+    imageUrl: 'assets/images/post_valley.jpg',
   ),
   Post(
     author: lia,
@@ -145,6 +152,6 @@ final List<Post> samplePosts = [
     likes: 91,
     comments: 5,
     shares: 2,
-    hasImage: true,
+    imageUrl: '', // no photo uploaded -> fallback
   ),
 ];

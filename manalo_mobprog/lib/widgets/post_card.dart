@@ -5,46 +5,47 @@ import '../constants.dart';
 import '../models/app_user.dart';
 import '../models/post.dart';
 import '../utils/date_format.dart';
+import 'app_image.dart';
 import 'custom_text.dart';
 import 'post_action_button.dart';
 import 'user_avatar.dart';
 
-class NewsFeedCard extends StatelessWidget {
+/// Lab 3A: formerly NewsFeedCard (newsfeed_card.dart). Renamed to PostCard
+/// because it is now used in two places: the newsfeed and the Posts tab of
+/// the profile screen.
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final int numOfComments;
   final int numOfShares;
-  final bool hasImage;
-  final String? imagePath; // Enhancement 1: the post's image (optional)
-  final String? avatarPath; // Enhancement 2: the user's photo (optional)
+  final String? imageUrl; // asset or network; null = no image
+  final String? profileImageUrl; // asset or network; null/'' = initials
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
     this.numOfComments = 0,
     this.numOfShares = 0,
-    this.hasImage = false,
-    this.imagePath,
-    this.avatarPath,
+    this.imageUrl,
+    this.profileImageUrl,
     required this.date,
   });
 
-  /// Lab 2A, Enhancement 1: build a card straight from a Post, so the list
-  /// screens don't repeat the field-by-field mapping.
-  NewsFeedCard.fromPost(Post post, {super.key})
+  /// Builds a card straight from a Post, so the screens don't repeat the
+  /// field-by-field mapping.
+  PostCard.fromPost(Post post, {super.key})
     : userName = post.author.name,
-      avatarPath = post.author.avatarPath,
+      profileImageUrl = post.author.avatarPath,
       postContent = post.content,
       date = formatPostDate(post.date),
       numOfLikes = post.likes,
       numOfComments = post.comments,
       numOfShares = post.shares,
-      hasImage = post.hasImage,
-      imagePath = post.imagePath;
+      imageUrl = post.imageUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +60,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                UserAvatar(userName: userName, imagePath: avatarPath),
+                UserAvatar(userName: userName, imagePath: profileImageUrl),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,8 +103,8 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
 
-            // Enhancement 1: only build the image area when the post has one
-            if (hasImage) _PostImage(imagePath: imagePath),
+            // Only build the image area when the post has one
+            if (imageUrl != null) _PostImage(imageUrl: imageUrl!),
 
             // Comment / share counts, only shown when there are any
             if (numOfComments > 0 || numOfShares > 0)
@@ -121,7 +122,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ),
 
-            // Enhancement 3: widget-based action buttons
+            // Lab 1A: widget-based action buttons
             Row(
               children: [
                 LikeButton(initialLikes: numOfLikes),
@@ -185,30 +186,25 @@ class NewsFeedCard extends StatelessWidget {
   }
 }
 
-/// Shows the post image, or a Placeholder if no path was given
-/// or the file fails to load.
+/// Lab 3A, Enhancement 1: the post image can be an asset or a network
+/// link. AppImage shows a Placeholder if the value is empty or the
+/// picture fails to load.
 class _PostImage extends StatelessWidget {
-  const _PostImage({this.imagePath});
+  const _PostImage({required this.imageUrl});
 
-  final String? imagePath;
+  final String imageUrl;
 
   @override
   Widget build(BuildContext context) {
-    final height = ScreenUtil().setHeight(220);
     return Padding(
       padding: EdgeInsets.only(bottom: ScreenUtil().setHeight(5)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-        child: imagePath == null
-            ? SizedBox(height: height, child: const Placeholder())
-            : Image.asset(
-                imagePath!,
-                height: height,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    SizedBox(height: height, child: const Placeholder()),
-              ),
+        child: AppImage(
+          imageUrl,
+          height: ScreenUtil().setHeight(220),
+          width: double.infinity,
+        ),
       ),
     );
   }

@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 
 import '../constants.dart';
 import '../providers/notification_provider.dart';
-import '../widgets/notification.dart';
+import '../utils/date_format.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -39,8 +40,21 @@ class NotificationScreen extends StatelessWidget {
               separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (context, index) {
                 final n = notifications[index];
-                return NotificationTile(
-                  notification: n,
+                // Lab 3A: the renamed CustomInformation widget. The screen
+                // turns each notification into plain text and a picture.
+                return CustomInformation(
+                  name: n.from.name,
+                  message: n.type.message,
+                  post: n.post == null ? null : 'Posted: ${n.post}',
+                  description: n.description == null
+                      ? null
+                      : '"${n.description}"',
+                  time: timeAgo(n.time),
+                  imageUrl: n.from.avatarPath, // asset, network or empty
+                  badgeIcon: n.type.icon,
+                  badgeColor: n.type.color,
+                  highlighted: !n.isRead,
+                  showMenu: true,
                   onTap: () => provider.markAsRead(n),
                 );
               },

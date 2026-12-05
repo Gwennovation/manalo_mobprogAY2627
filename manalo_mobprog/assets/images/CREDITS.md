@@ -13,3 +13,7 @@ Stock photos from Unsplash (via picsum.photos), free to use under the Unsplash L
 | `post_valley.jpg` | Christian Joudrey | https://unsplash.com/photos/mWRR1xj95hg |
 
 `avatar_gwyneth.png` (gamepad avatar) is an original drawing made for this app, not a stock photo.
+
+`nu_logo.png` is the National University logo, cropped from the lab submission form header.
+
+Lab 3A also loads some pictures from the internet instead of from assets: photos from picsum.photos (Unsplash photos, Unsplash License) and the owl sample image from the Flutter docs (flutter.github.io/assets-for-api-docs).
